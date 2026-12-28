@@ -159,7 +159,7 @@ public final class BitVector {
       int srcRemainder = 64 - srcIdx;
       int dstRemainder = 64 - dstIdx;
 
-      int chunkLen = Math.min(srcRemainder, dstRemainder);
+      int chunkLen = Math.min(Math.min(srcRemainder, dstRemainder), srcLimit - srcOffset);
       long mask = maskBelow(chunkLen) << srcIdx;
       dst[dstOffset >> 6] |= ((src[srcOffset >> 6] & mask) >>> srcIdx) << dstOffset;
 

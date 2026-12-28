@@ -80,3 +80,14 @@
   [a (ArrayList.) java-list
    [len v] [0 (BitVector/create 0)] (bit-vector 48)]
   (= a (bit-vector-seq 48 (/ len 48) v)))
+
+(deftest test-copy-respects-requested-bit-length
+  (let [src (long-array [-1])
+        dst (long-array 2)]
+    (BitVector/copy src (int 0) dst (int 0) (int 1))
+    (is (= [1 0] (vec dst))))
+  (let [src (long-array [-1 -1])
+        dst (long-array 3)]
+    (BitVector/copy src (int 61) dst (int 62) (int 5))
+    (is (= [62 63 64 65 66]
+           (vec (filter #(BitVector/test dst (int %)) (range 192)))))))
