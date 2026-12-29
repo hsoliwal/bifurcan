@@ -115,6 +115,7 @@ public final class BitVector {
    */
   public static void overwrite(long[] vector, long val, int offset, int len) {
 
+    val &= maskBelow(len);
     int idx = offset >> 6;
 
     int bitIdx = offset & 63;
