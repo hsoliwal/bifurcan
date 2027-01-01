@@ -1,0 +1,5 @@
+# Qualification: bounded overwrite
+
+Stacked on #9, exact parent 4ae7f649b8e4dc1e501a0f2dfbf4cde2ae9acc52. Preserve the existing copy correction. For valid in-bounds widths 0..64, propose writing only the low width bits of the payload; oversized payload truncation is a contract clarification for review. Invalid inputs and external caller behavior remain unqualified. Reuse Bits.maskBelow (including width 64), without a new engine or API change.
+
+Exact three Java owners compiled under Java 21 targeting Java 8, with -Xlint:all,-options -Werror (obsolete target-option warnings excluded). RED: 52,043 of 149,760 overwrite cases diverged; 51,840 fitting-payload controls had no failures. GREEN: all 149,760 passed. Receiver controls: 212,160 insert/remove assertions, 120,185 copy assertions, 6,304 packed set assertions, all passing on both images. Mixed/interpreted candidate output and public javap API byte-identical. No full reactor, canonical MOP recipe, hosted or release qualification. The added Clojure witnesses are not executed (Lein/Clojure unavailable). This is a draft only, no default-branch merge.

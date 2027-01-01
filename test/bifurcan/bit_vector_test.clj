@@ -91,3 +91,14 @@
     (BitVector/copy src (int 61) dst (int 62) (int 5))
     (is (= [62 63 64 65 66]
            (vec (filter #(BitVector/test dst (int %)) (range 192)))))))
+
+(deftest test-overwrite-confines-payload-to-requested-width
+  (let [dst (long-array 2)]
+    (BitVector/overwrite dst (long 1) (int 0) (int 0))
+    (is (= [0 0] (vec dst))))
+  (let [dst (long-array 2)]
+    (BitVector/overwrite dst (long -1) (int 63) (int 2))
+    (is (= [Long/MIN_VALUE 1] (vec dst))))
+  (let [dst (long-array 2)]
+    (BitVector/overwrite dst (long 3) (int 63) (int 2))
+    (is (= [Long/MIN_VALUE 1] (vec dst)))))
